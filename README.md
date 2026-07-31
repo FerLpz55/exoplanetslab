@@ -1,43 +1,181 @@
-# Astro Starter Kit: Minimal
+<div align="center">
 
-```sh
-npm create astro@latest -- --template minimal
-```
+# Exoplanets Lab
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+**Aplicación web educativa sobre exoplanetas: simulador interactivo del método de tránsito, exploración de datos y quiz de conocimientos.**
 
-## 🚀 Project Structure
+![Astro 5](https://img.shields.io/badge/Astro-5-BC52EE?style=for-the-badge&logo=astro&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![Status: WIP](https://img.shields.io/badge/status-work_in_progress-yellow?style=for-the-badge)
 
-Inside of your Astro project, you'll see the following folders and files:
+</div>
+
+---
+
+# ENGLISH VERSION
+
+## Overview
+
+**Exoplanets Lab** is an educational web application about exoplanets, built with **Astro**. It currently offers an **interactive transit-method simulator** (the key technique used to detect planets outside our solar system), rendered in real time on HTML canvas, plus an exoplanet **quiz** and an **exploration** section.
+
+The project is in **early development** (work in progress).
+
+## Features
+
+- **Interactive transit simulator** (`/lab`): animated visualization of an exoplanet transiting its star, with real-time parameter controls:
+  - Simulation speed
+  - Planet mass, radius and orbital parameters
+  - Play / reset controls
+  - Live light-curve plot (`#plot` canvas) alongside the system view (`#view` canvas)
+- **Quiz** (`/quiz`): knowledge questions about exoplanets
+- **Explore** (`/explore`): exoplanet analysis results section
+- **Menu** (`/menu`): adventure-style navigation
+- **Custom UI kit**: `Badge`, `Button`, `Card` (header/title/description/footer/content) and `Dropdown` components
+- **Icon set** with `astro-icon`
+
+## Tech Stack
+
+| Technology | Purpose | Official docs |
+|---|---|---|
+| [Astro 5](https://astro.build) | Static site framework | [Astro Docs](https://docs.astro.build) |
+| [astro-icon](https://github.com/natemoo-re/astro-icon) | SVG icon system | [astro-icon docs](https://astro-icon.dev) |
+| [TypeScript](https://www.typescriptlang.org) | Typed language | [TypeScript Handbook](https://www.typescriptlang.org/docs/) |
+| HTML Canvas API | Real-time simulation rendering | [MDN Canvas API](https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API) |
+
+## Project Structure
 
 ```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+src/
+├── Components/
+│   ├── ui/                    # Badge, Button, Card, Dropdown (shadcn-style)
+│   ├── WebAppExoplanet.astro
+│   └── WebApplication
+├── icons/                     # SVG icons (astro-icon)
+├── i18n/                      # ui.ts (i18n dictionary — work in progress)
+├── layouts/
+│   └── Layout.astro           # Base layout
+└── pages/
+    ├── index.astro            # Welcome
+    ├── menu.astro             # Choose your adventure
+    ├── lab.astro              # Transit simulator (canvas + controls)
+    ├── explore.astro          # Exoplanet analysis results
+    └── quiz.astro             # Exoplanet quiz
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Getting Started
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+### Commands
 
-Any static assets, like images, can be placed in the `public/` directory.
+```bash
+npm install     # install dependencies
+npm run dev     # dev server on http://localhost:4321
+npm run build   # production build to ./dist/
+npm run preview # preview the production build locally
+npm run astro   # Astro CLI (astro check, astro add...)
+```
 
-## 🧞 Commands
+> See the [Astro CLI reference](https://docs.astro.build/en/reference/cli-reference/) for all available commands.
 
-All commands are run from the root of the project, from a terminal:
+## Roadmap
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+- [ ] Complete the i18n dictionary and apply translations
+- [ ] Add real exoplanet data from an open catalog (e.g. [NASA Exoplanet Archive](https://exoplanetarchive.ipac.caltech.edu))
+- [ ] Interactive planet classification activity
+- [ ] Unit tests (see [Astro testing guide](https://docs.astro.build/en/guides/testing/))
 
-## 👀 Want to learn more?
+## Official Documentation
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+- [Astro Docs](https://docs.astro.build) — concepts and guides
+- [Astro configuration reference](https://docs.astro.build/en/reference/configuration-reference/)
+- [Astro CLI reference](https://docs.astro.build/en/reference/cli-reference/)
+- [MDN Canvas API](https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API) — rendering the simulator
+- [TypeScript Handbook](https://www.typescriptlang.org/docs/handbook/intro.html)
+
+## Author
+
+**Fernando Rodríguez López** — [GitHub](https://github.com/FerLpz55) · [LinkedIn](https://www.linkedin.com/in/ferlpz445/)
+
+---
+
+# VERSIÓN EN ESPAÑOL
+
+## Descripción General
+
+**Exoplanets Lab** es una aplicación web educativa sobre exoplanetas construida con **Astro**. Actualmente ofrece un **simulador interactivo del método de tránsito** (la técnica clave para detectar planetas fuera de nuestro sistema solar), renderizado en tiempo real con HTML canvas, además de un **quiz** de exoplanetas y una sección de **exploración**.
+
+El proyecto está en **desarrollo temprano** (trabajo en progreso).
+
+## Características
+
+- **Simulador de tránsito interactivo** (`/lab`): visualización animada de un exoplaneta transitando frente a su estrella, con controles de parámetros en tiempo real:
+  - Velocidad de la simulación
+  - Masa, radio y parámetros orbitales del planeta
+  - Controles de reproducir / reiniciar
+  - Curva de luz en vivo (canvas `#plot`) junto a la vista del sistema (canvas `#view`)
+- **Quiz** (`/quiz`): preguntas de conocimiento sobre exoplanetas
+- **Explorar** (`/explore`): sección de resultados de análisis de exoplanetas
+- **Menú** (`/menu`): navegación estilo aventura
+- **Kit de UI propio**: componentes `Badge`, `Button`, `Card` (header/title/description/footer/content) y `Dropdown`
+- **Set de íconos** con `astro-icon`
+
+## Stack Tecnológico
+
+| Tecnología | Propósito | Documentación oficial |
+|---|---|---|
+| [Astro 5](https://astro.build) | Framework de sitio estático | [Astro Docs](https://docs.astro.build) |
+| [astro-icon](https://github.com/natemoo-re/astro-icon) | Sistema de íconos SVG | [astro-icon docs](https://astro-icon.dev) |
+| [TypeScript](https://www.typescriptlang.org) | Lenguaje tipado | [TypeScript Handbook](https://www.typescriptlang.org/docs/) |
+| HTML Canvas API | Renderizado de la simulación en tiempo real | [MDN Canvas API](https://developer.mozilla.org/es/docs/Web/API/Canvas_API) |
+
+## Estructura del Proyecto
+
+```text
+src/
+├── Components/
+│   ├── ui/                    # Badge, Button, Card, Dropdown (estilo shadcn)
+│   ├── WebAppExoplanet.astro
+│   └── WebApplication
+├── icons/                     # Íconos SVG (astro-icon)
+├── i18n/                      # ui.ts (diccionario i18n — en progreso)
+├── layouts/
+│   └── Layout.astro           # Layout base
+└── pages/
+    ├── index.astro            # Bienvenida
+    ├── menu.astro             # Elige tu aventura
+    ├── lab.astro              # Simulador de tránsito (canvas + controles)
+    ├── explore.astro          # Resultados de análisis de exoplanetas
+    └── quiz.astro             # Quiz de exoplanetas
+```
+
+## Cómo Empezar
+
+### Comandos
+
+```bash
+npm install     # instalar dependencias
+npm run dev     # servidor de desarrollo en http://localhost:4321
+npm run build   # compilación de producción en ./dist/
+npm run preview # previsualizar la compilación de producción
+npm run astro   # CLI de Astro (astro check, astro add...)
+```
+
+> Consulta la [referencia de CLI de Astro](https://docs.astro.build/es/reference/cli-reference/) para todos los comandos disponibles.
+
+## Mejoras Planeadas
+
+- [ ] Completar el diccionario i18n y aplicar las traducciones
+- [ ] Agregar datos reales de exoplanetas de un catálogo abierto (p. ej. [NASA Exoplanet Archive](https://exoplanetarchive.ipac.caltech.edu))
+- [ ] Actividad interactiva de clasificación de planetas
+- [ ] Pruebas unitarias (ver [guía de testing de Astro](https://docs.astro.build/en/guides/testing/))
+
+## Documentación Oficial
+
+- [Astro Docs](https://docs.astro.build) — conceptos y guías
+- [Referencia de configuración de Astro](https://docs.astro.build/en/reference/configuration-reference/)
+- [Referencia de CLI de Astro](https://docs.astro.build/en/reference/cli-reference/)
+- [MDN Canvas API](https://developer.mozilla.org/es/docs/Web/API/Canvas_API) — renderizado del simulador
+- [TypeScript Handbook](https://www.typescriptlang.org/docs/handbook/intro.html)
+
+## Autor
+
+**Fernando Rodríguez López** — [GitHub](https://github.com/FerLpz55) · [LinkedIn](https://www.linkedin.com/in/ferlpz445/)
